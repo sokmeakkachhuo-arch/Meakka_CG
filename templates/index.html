@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build Bright University (BBU) · Student Information System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bbu-navy: #102b4e;
+            --bbu-blue: #174f86;
+            --bbu-gold: #e6b84a;
+            --page: #f4f7fb;
+        }
+        body {
+            background: var(--page);
+            color: #243247;
+            font-family: Arial, "Noto Sans Khmer", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        .navbar {
+            background: var(--bbu-navy);
+            box-shadow: 0 4px 18px rgba(16, 43, 78, .14);
+            padding: .9rem 0;
+        }
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.18rem;
+            letter-spacing: .2px;
+        }
+        .brand-mark {
+            display: inline-grid;
+            place-items: center;
+            width: 38px;
+            height: 38px;
+            margin-right: 9px;
+            border-radius: 11px;
+            background: var(--bbu-gold);
+            color: var(--bbu-navy);
+            font-weight: 900;
+        }
+        .navbar .nav-link {
+            color: rgba(255, 255, 255, .84) !important;
+            font-weight: 600;
+            padding: .55rem .85rem !important;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .navbar .nav-link:hover,
+        .navbar .nav-link.active {
+            color: #fff !important;
+            background: rgba(255, 255, 255, .14);
+        }
+        .container.page-container {
+            max-width: 1200px;
+        }
+        .card {
+            border: 1px solid #e7edf4;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(23, 55, 88, .055);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        .card-header {
+            border-bottom: 1px solid #edf1f6;
+        }
+        .btn-primary {
+            background: var(--bbu-blue);
+            border-color: var(--bbu-blue);
+        }
+        .btn-primary:hover {
+            background: var(--bbu-navy);
+            border-color: var(--bbu-navy);
+        }
+        .table thead th {
+            background: #edf3f9;
+            color: var(--bbu-navy);
+            border-bottom: 0;
+        }
+        .table-hover tbody tr:hover {
+            background: #f5f9fd;
+        }
+        .bbu-hero {
+            background: linear-gradient(120deg, #102b4e 0%, #174f86 65%, #2878a8 100%);
+            box-shadow: 0 14px 35px rgba(16, 43, 78, .16);
+            min-height: 290px;
+            display: flex;
+            align-items: center;
+        }
+        .bbu-hero:after {
+            content: "";
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            right: -110px;
+            top: -210px;
+            border: 1px solid rgba(255, 255, 255, .14);
+            border-radius: 50%;
+            box-shadow: 0 0 0 35px rgba(255, 255, 255, .035), 0 0 0 75px rgba(255, 255, 255, .025);
+        }
+        .hero-kicker {
+            color: #f1c75b;
+            font-size: .78rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+        .hero-emblem {
+            width: 195px;
+            height: 195px;
+            border: 2px solid rgba(230, 184, 74, .8);
+            border-radius: 50%;
+            color: #f1c75b;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transform: rotate(-8deg);
+        }
+        .hero-emblem span {
+            font-size: 3.2rem;
+            font-weight: 900;
+            letter-spacing: 4px;
+        }
+        .hero-emblem small {
+            font-size: .58rem;
+            letter-spacing: 2px;
+        }
+        .avatar-circle {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--bbu-blue);
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            object-fit: cover;
+        }
+        footer {
+            background: #102b4e !important;
+            color: rgba(255, 255, 255, .75);
+        }
+        footer p {
+            margin: 0;
+        }
+        .view-section {
+            display: none;
+        }
+        .view-section.active {
+            display: block;
+        }
+        pre.api-output {
+            background: #0f172a;
+            color: #38bdf8;
+            border-radius: 12px;
+            padding: 1rem;
+            max-height: 360px;
+            overflow: auto;
+            font-size: .85rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#" onclick="showView('home'); return false;">
+                <span class="brand-mark">BBU</span>
+                <span>BUILD BRIGHT UNIVERSITY
+                    <small class="d-block fw-normal" style="font-size:.68rem;letter-spacing:1.1px;color:#e6b84a">
+                        STUDENT INFORMATION SYSTEM
+                    </small>
+                </span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link active" id="nav-home" onclick="showView('home')">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" id="nav-students" onclick="showView('students')">Students</a></li>
+                    <li class="nav-item"><a class="nav-link" id="nav-courses" onclick="showView('courses')">Courses</a></li>
+                    <li class="nav-item"><a class="nav-link" id="nav-enrollments" onclick="showView('enrollments')">Enrollments</a></li>
+                    <li class="nav-item"><a class="nav-link" id="nav-transcript" onclick="showView('transcript')">Transcript</a></li>
+                    <li class="nav-item"><a class="nav-link" id="nav-api" onclick="showView('api')">REST API</a></li>
+                    <li class="nav-item dropdown ms-lg-2">
+                        <a class="nav-link dropdown-toggle btn btn-sm btn-outline-light text-white px-3" href="#" role="button" data-bs-toggle="dropdown" id="currentRoleBadge">
+                            👑 admin (Admin)
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                            <li><span class="dropdown-item-text text-muted small">Switch Active RBAC Role</span></li>
+                            <li><button class="dropdown-item" onclick="switchRole('admin')">👑 admin (Superuser / Staff)</button></li>
+                            <li><button class="dropdown-item" onclick="switchRole('teacher')">👨‍🏫 teacher (Faculty / Staff)</button></li>
+                            <li><button class="dropdown-item" onclick="switchRole('student')">🎓 student (STU-BBU-001)</button></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container page-container mt-4">
+        <div id="alertContainer"></div>
+
+        <!-- ==================== 1. HOME / DASHBOARD VIEW ==================== -->
+        <section id="view-home" class="view-section active">
+            <section class="bbu-hero rounded-4 p-4 p-lg-5 mb-4 position-relative overflow-hidden">
+                <div class="row align-items-center position-relative w-100" style="z-index:1">
+                    <div class="col-lg-8">
+                        <span class="hero-kicker">BUILD BRIGHT UNIVERSITY · CAMBODIA</span>
+                        <h1 class="display-5 fw-bold text-white mt-3 mb-3">Your future starts from here</h1>
+                        <p class="lead text-white-50 mb-4">
+                            Student Management System — Manage student information, courses, and enrollments in one place.
+                        </p>
+                        <div class="d-flex flex-wrap gap-2">
+                            <button class="btn btn-warning btn-lg fw-bold px-4" onclick="showView('students')">Search Students</button>
+                            <button class="btn btn-outline-light btn-lg px-4" data-bs-toggle="modal" data-bs-target="#registerStudentModal">+ Register New Student</button>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 d-none d-lg-flex justify-content-center">
+                        <div class="hero-emblem">
+                            <span>BBU</span>
+                            <small>LEARN · GROW · LEAD</small>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stat Cards -->
+            <div class="row">
+                <div class="col-md-3 mb-3">
+                    <div class="card h-100 text-center">
+                        <div class="card-body">
+                            <h5 class="card-title">👥 សិស្ស</h5>
+                            <h2 class="text-primary fw-bold" id="statTotalStudents">0</h2>
+                            <p class="text-muted mb-0">សិស្សសរុប (សកម្ម: <span id="statActiveStudents">0</span>)</p>
+                        </div>
+                        <div class="card-footer bg-white">
+                            <button class="btn btn-sm btn-primary" onclick="showView('students')">មើលលម្អិត</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card h-100 text-center">
+                        <div class="card-body">
+                            <h5 class="card-title">📖 វគ្គសិក្សា</h5>
+                            <h2 class="text-success fw-bold" id="statTotalCourses">0</h2>
+                            <p class="text-muted mb-0">វគ្គសរុប (កំពុងបង្រៀន: <span id="statActiveCourses">0</span>)</p>
+                        </div>
+                        <div class="card-footer bg-white">
+                            <button class="btn btn-sm btn-success" onclick="showView('courses')">មើលលម្អិត</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card h-100 text-center">
+                        <div class="card-body">
+                            <h5 class="card-title">✍️ ការចុះឈ្មោះ</h5>
+                            <h2 class="text-info fw-bold" id="statTotalEnrollments">0</h2>
+                            <p class="text-muted mb-0">ការចុះឈ្មោះសរុប</p>
+                        </div>
+                        <div class="card-footer bg-white">
+                            <button class="btn btn-sm btn-info text-white" onclick="showView('enrollments')">មើលលម្អិត</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card h-100 text-center">
+                        <div class="card-body">
+                            <h5 class="card-title">📄 Transcript</h5>
+                            <h2 class="text-warning fw-bold" id="statAvgGpa">0.00</h2>
+                            <p class="text-muted mb-0">មធ្យមភាគ GPA (4.0 Scale)</p>
+                        </div>
+                        <div class="card-footer bg-white">
+                            <button class="btn btn-sm btn-warning" onclick="showView('transcript')">មើលព្រឹត្តិបត្រពិន្ទុ</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3-Role Demo Test Accounts -->
+            <div class="card border-0 shadow-sm mt-3" style="background: linear-gradient(135deg, #f8f9ff 0%, #edf2f7 100%);">
+                <div class="card-body p-4">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between mb-3 pb-2 border-bottom">
+                        <div class="d-flex align-items-center">
+                            <span class="fs-1 me-3">🔑</span>
+                            <div>
+                                <h4 class="mb-1 fw-bold text-dark">គណនីសាកល្បងតាមតួនាទីទាំង ៣ (Demo Test Accounts for All 3 Roles)</h4>
+                                <p class="text-muted mb-0 small">
+                                    សាកល្បងសិទ្ធិប្រើប្រាស់ និងប្រព័ន្ធការពារសុវត្ថិភាព (Role-Based Access Control) រវាង Admin, Teacher, និង Student
+                                </p>
+                            </div>
+                        </div>
+                        <span class="badge bg-primary px-3 py-2 mt-2 mt-md-0">BBU RBAC System</span>
+                    </div>
+
+                    <div class="row g-4 pt-2" id="demoAccountsGrid"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. STUDENTS VIEW ==================== -->
+        <section id="view-students" class="view-section">
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                <div>
+                    <h3 class="fw-bold mb-0">👥 បញ្ជីនិស្សិត (Students Directory)</h3>
+                    <small class="text-muted" id="studentRoleNotice"></small>
+                </div>
+                <button class="btn btn-primary" id="btnAddStudent" data-bs-toggle="modal" data-bs-target="#registerStudentModal">
+                    + ចុះឈ្មោះសិស្សថ្មី
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-5">
+                            <input type="text" id="studentSearch" class="form-control" placeholder="ស្វែងរកតាម ID, ឈ្មោះខ្មែរ, ឬឈ្មោះឡាតាំង..." oninput="renderStudents()">
+                        </div>
+                        <div class="col-md-3">
+                            <select id="studentCityFilter" class="form-select" onchange="renderStudents()">
+                                <option value="">-- រាជធានី/ខេត្តទាំងអស់ --</option>
+                                <option value="Phnom Penh">ភ្នំពេញ (Phnom Penh)</option>
+                                <option value="Siem Reap">សៀមរាប (Siem Reap)</option>
+                                <option value="Battambang">បាត់ដំបង (Battambang)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>រូបថត</th>
+                                    <th>Student ID</th>
+                                    <th>ឈ្មោះជាភាសាខ្មែរ</th>
+                                    <th>English Name</th>
+                                    <th>ភេទ</th>
+                                    <th>រាជធានី/ខេត្ត</th>
+                                    <th>GPA</th>
+                                    <th>សកម្មភាព</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. COURSES VIEW ==================== -->
+        <section id="view-courses" class="view-section">
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                <h3 class="fw-bold mb-0">📖 បញ្ជីវគ្គសិក្សា (Courses)</h3>
+                <button class="btn btn-primary" id="btnAddCourse" data-bs-toggle="modal" data-bs-target="#addCourseModal">
+                    + បន្ថែមវគ្គសិក្សាថ្មី
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-5">
+                            <input type="text" id="courseSearch" class="form-control" placeholder="ស្វែងរកតាមកូដ ឬឈ្មោះមុខវិជ្ជា..." oninput="renderCourses()">
+                        </div>
+                        <div class="col-md-3">
+                            <select id="courseLevelFilter" class="form-select" onchange="renderCourses()">
+                                <option value="">-- កម្រិតឆ្នាំសិក្សាទាំងអស់ --</option>
+                                <option value="100">100 - Beginner</option>
+                                <option value="200">200 - Intermediate</option>
+                                <option value="300">300 - Advanced</option>
+                                <option value="400">400 - Expert</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>កូដ</th>
+                                    <th>ឈ្មោះមុខវិជ្ជា</th>
+                                    <th>សាស្ត្រាចារ្យ</th>
+                                    <th>ក្រេឌីត</th>
+                                    <th>កម្រិត</th>
+                                    <th>ចំនួនចុះឈ្មោះ</th>
+                                    <th>ស្ថានភាព</th>
+                                </tr>
+                            </thead>
+                            <tbody id="coursesTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. ENROLLMENTS & GRADES VIEW ==================== -->
+        <section id="view-enrollments" class="view-section">
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                <h3 class="fw-bold mb-0">✍️ ការចុះឈ្មោះ និងពិន្ទុ (Enrollments & Grades)</h3>
+                <button class="btn btn-primary" id="btnAddEnrollment" data-bs-toggle="modal" data-bs-target="#addEnrollmentModal">
+                    + ចុះឈ្មោះនិស្សិតចូលរៀន
+                </button>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>និស្សិត</th>
+                                    <th>វគ្គសិក្សា</th>
+                                    <th>ស្ថានភាព</th>
+                                    <th>វត្តមាន (%)</th>
+                                    <th>ពិន្ទុ (Score)</th>
+                                    <th>និទ្ទេស (Grade)</th>
+                                    <th>សកម្មភាព</th>
+                                </tr>
+                            </thead>
+                            <tbody id="enrollmentsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. STUDENT TRANSCRIPT VIEW ==================== -->
+        <section id="view-transcript" class="view-section">
+            <div class="card">
+                <div class="card-header bg-white py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <div>
+                        <h4 class="fw-bold mb-0">📄 ព្រឹត្តិបត្រពិន្ទុនិស្សិត (Academic Transcript)</h4>
+                        <small class="text-muted">Build Bright University · Faculty of Science & Technology</small>
+                    </div>
+                    <div class="col-md-4">
+                        <select id="transcriptStudentSelect" class="form-select" onchange="renderTranscript()"></select>
+                    </div>
+                </div>
+                <div class="card-body" id="transcriptContent"></div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. REST API EXPLORER VIEW ==================== -->
+        <section id="view-api" class="view-section">
+            <div class="card">
+                <div class="card-header bg-white py-3">
+                    <h4 class="fw-bold mb-0">🔌 Django REST Framework API Explorer</h4>
+                    <small class="text-muted">សាកល្បង Endpoints របស់ប្រព័ន្ធ (/api/students/, /api/courses/, /api/enrollments/)</small>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <button class="btn btn-outline-primary btn-sm" onclick="testEndpoint('/api/students/')">GET /api/students/</button>
+                        <button class="btn btn-outline-success btn-sm" onclick="testEndpoint('/api/courses/')">GET /api/courses/</button>
+                        <button class="btn btn-outline-info btn-sm" onclick="testEndpoint('/api/enrollments/')">GET /api/enrollments/</button>
+                        <button class="btn btn-outline-dark btn-sm" onclick="testEndpoint('/api/students/1/transcript/')">GET /api/students/1/transcript/</button>
+                    </div>
+                    <pre class="api-output mb-0" id="apiJsonOutput">Click an API endpoint button above to inspect live JSON response...</pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-light text-center py-4 mt-5">
+        <p>© 2026 Build Bright University (BBU) · Student Information System</p>
+    </footer>
+
+    <!-- ==================== MODALS ==================== -->
+    <!-- Register Student Modal -->
+    <div class="modal fade" id="registerStudentModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <form onsubmit="handleRegisterStudent(event)">
+                    <div class="modal-header">
+                        <h5 class="modal-title fw-bold">ចុះឈ្មោះនិស្សិតថ្មី (Register Student)</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Student ID *</label>
+                            <input type="text" id="regStudentId" class="form-control" placeholder="STU-BBU-005" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">ឈ្មោះជាភាសាខ្មែរ *</label>
+                            <input type="text" id="regKhmerName" class="form-control" placeholder="ឧ. ពេជ្រ វល័ក្ខ" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">English Full Name *</label>
+                            <input type="text" id="regEnglishName" class="form-control" placeholder="Pich Voleak" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">ភេទ (Gender)</label>
+                            <select id="regGender" class="form-select">
+                                <option value="F">ស្រី (Female)</option>
+                                <option value="M">ប្រុស (Male)</option>
+                                <option value="O">ផ្សេងទៀត (Other)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">រាជធានី/ខេត្ត</label>
+                            <input type="text" id="regCity" class="form-control" value="Phnom Penh" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">លេខទូរស័ព្ទ</label>
+                            <input type="text" id="regPhone" class="form-control" placeholder="012 345 678">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">បោះបង់</button>
+                        <button type="submit" class="btn btn-primary">រក្សាទុកនិស្សិត</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Course Modal -->
+    <div class="modal fade" id="addCourseModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form onsubmit="handleAddCourse(event)">
+                    <div class="modal-header">
+                        <h5 class="modal-title fw-bold">បន្ថែមវគ្គសិក្សាថ្មី (Create Course)</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label">កូដមុខវិជ្ជា *</label>
+                            <input type="text" id="courseCode" class="form-control" placeholder="CS305" required>
+                        </div>
+                        <div class="col-md-8">
+                            <label class="form-label">ឈ្មោះមុខវិជ្ជា *</label>
+                            <input type="text" id="courseTitle" class="form-control" placeholder="Full-Stack Django" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">ក្រេឌីត</label>
+                            <input type="number" id="courseCredits" class="form-control" value="3" min="1" max="6" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">កម្រិត</label>
+                            <select id="courseLevel" class="form-select">
+                                <option value="100">100 - Beginner</option>
+                                <option value="200" selected>200 - Intermediate</option>
+                                <option value="300">300 - Advanced</option>
+                                <option value="400">400 - Expert</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">ចំនួនទទួល</label>
+                            <input type="number" id="courseCapacity" class="form-control" value="40" min="5" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">បោះបង់</button>
+                        <button type="submit" class="btn btn-primary">បង្កើតវគ្គសិក្សា</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Enrollment Modal -->
+    <div class="modal fade" id="addEnrollmentModal" tabindex="-1">
+        <div class="modal-dialog">
